@@ -45,3 +45,16 @@ Rules for any agent (or session) working in this repo. `CLAUDE.md` explains how 
 **Report in the push message** a short table: page x size = pass/fail (and what was fixed). If the Browser pane is unavailable, say so plainly and do not claim the check was done. Leave the preview servers running afterwards (Hamish reviews the same local pages), but reset the viewport emulation to `desktop`.
 
 **This repo:** preview config `hamishlacmane-local` (port 8125). Pages to check: / (index.html).
+
+## Pipeline (added 2026-12-20)
+
+GitHub Actions runs `.github/workflows/site-checks.yml` on every pull request and after every merge to `main`. It is free because this repo is public. It only reads the repo: GitHub Pages still publishes `main` by itself.
+
+| Job | Script | Fails when |
+|---|---|---|
+| Data, links and log | `.github/scripts/check_files.py` | JSON is broken or rows have different fields; something is both Top Pick and Worth a Try; a link, anchor or sitemap page doesn't exist; a file has CRLF line endings; a past `PROJECT_LOG.md` line was changed |
+| Pages at 7 screen sizes | `.github/scripts/check_browser.py` | any page at any size in the table above scrolls sideways, overflows, logs an error, or opens a pop-up that doesn't fit |
+
+- **It does not replace looking.** The visual check above still applies before a push. The run keeps its screenshots for 7 days (open the run, then Artifacts).
+- Run the first job locally with `python .github/scripts/check_files.py`. The second needs Playwright, see the top of its script.
+- The scripts are the same in HamilinStar, HamilinGuide, HamilinHub and HamishLacmane. Change one, copy it to the others.

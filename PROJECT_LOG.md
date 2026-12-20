@@ -17,3 +17,4 @@ _Entries up to 2026-10-10 were backfilled from memory notes and CLAUDE.md histor
 - 2026-10-10 — [request] Hamish asked for an append-only PROJECT_LOG.md per repo. Created this file.
 - 2026-11-19 — [change] AGENTS.md: added the 'Pre-push visual check' standing rule (all pages at phone/tablet/laptop/desktop sizes before any push) + CLAUDE.md pointer. Not committed.
 - 2026-11-21 — [change] AGENTS.md (pre-push visual check rule) + CLAUDE.md pointer added; PROJECT_LOG.md committed for the first time. Pushing on feature/agents-md-prepush-check.
+- 2026-12-20 — [request] Hamish: a free pipeline in every repo. Added GitHub Actions site checks (data, links, log, and every page at the 7 pre-push sizes), see AGENTS.md "Pipeline". GitHub rather than GitLab because the repos are on GitHub, where it is free, and GitLab needs a paid plan to run pipelines for GitHub repos.
